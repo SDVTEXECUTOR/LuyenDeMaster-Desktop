@@ -1,4 +1,4 @@
-name: Build desktop (Windows / macOS / Linux)
+name: Build desktop (Windows)
 
 on:
   workflow_dispatch:
@@ -7,32 +7,18 @@ on:
 
 jobs:
   build:
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - os: windows-latest
-            script: dist:win
-          - os: macos-latest
-            script: dist:mac
-          - os: ubuntu-latest
-            script: dist:linux
-    runs-on: ${{ matrix.os }}
+    runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - run: npm install
-      - run: npm run ${{ matrix.script }}
+      - run: npm run dist:win
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: "false"
       - uses: actions/upload-artifact@v4
         with:
-          name: LuyenDeMaster-${{ matrix.os }}
+          name: LuyenDeMaster-Windows
           path: |
             dist/*.exe
-            dist/*.dmg
-            dist/*.zip
-            dist/*.AppImage
-            dist/*.deb
